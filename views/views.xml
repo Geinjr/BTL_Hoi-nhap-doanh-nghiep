@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- <odoo>
+    <record id="view_task_form_inherit_nhom9" model="ir.ui.view">
+        <field name="name">project.task.form.inherit.nhom9</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+           <page string="AI Assistant &amp; Dashboard" name="ai_dashboard">
+                    <group name="top_stat">
+                        <group>
+                            <field name="progress_ai" widget="gauge" style="width:150px; height:120px;"/>
+                            <field name="priority_status" widget="badge" 
+                                   decoration-danger="priority_status == 'danger'" 
+                                   decoration-warning="priority_status == 'warning'" 
+                                   decoration-success="priority_status == 'normal'"/>
+                            <field name="days_left" string="Hạn chót còn (ngày)"/>
+                        </group>
+                        <group>
+                            <field name="kanban_state" widget="state_selection"/>
+                            <field name="priority" widget="priority"/>
+                            <div attrs="{'invisible': [('days_left', '&gt;=', 0)]}" class="alert alert-danger" role="alert">
+                                <strong>Cảnh báo:</strong> Nhiệm vụ đã quá hạn hoàn thành!
+                            </div>
+                        </group>
+                    </group>
+
+                    <group string="Phân tích &amp; Hiến kế từ AI" name="ai_report_group" col="1">
+                        <div name="button_box_ai" style="margin-bottom: 10px;">
+                            <button name="action_ask_ai_v2" 
+                                    string="🤖 Tổng hợp &amp; Nhắc nhở bởi AI" 
+                                    type="object" 
+                                    class="oe_highlight" 
+                                    icon="fa-magic"/>
+                      
+                            <button name="action_generate_checklist_ai" 
+                                    string="📝 AI Tự sinh Checklist" 
+                                    type="object" class="btn-secondary" icon="fa-list-ul"
+                                    style="margin-left: 10px;"/>
+
+                        </div>
+                        <field name="ai_status_report" nolabel="1" readonly="1" colspan="2"/>
+                    </group>
+
+                    <separator string="Lịch trình &amp; Checklist chi tiết"/>
+                    <field name="checklist_ids">
+                        <tree editable="bottom">
+                            <field name="is_done" string="Xong"/>
+                            <field name="name" string="Đầu việc"/>
+                            <field name="employee_id" string="Người làm" widget="many2one_avatar_user"/>
+                            <field name="date_deadline" string="Hạn chót"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="edit_project_inherit_nhom9" model="ir.ui.view">
+        <field name="name">project.project.form.inherit.nhom9</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="loai_du_an"/>
+                <field name="trang_thai_du_an"/>
+            </xpath>
+            <xpath expr="//page[@name='settings']" position="after">
+                <page string="Quản lý Ngân sách" name="budget_mgmt">
+                    <group>
+                        <field name="ngan_sach_du_kien"/>
+                        <field name="ngan_sach_thuc_te"/>
+                        <field name="phan_tram_ngan_sach" widget="progressbar"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo> -->
+
+
+<odoo>
+    <record id="view_task_form_inherit_nhom9" model="ir.ui.view">
+        <field name="name">project.task.form.inherit.nhom9</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="AI Assistant &amp; Dashboard" name="ai_dashboard">
+                    <div class="row mt-3">
+                        <div class="col-md-4 text-center">
+                            <label for="progress_ai" string="Tiến độ thực tế" style="font-weight: bold; display: block;"/>
+                            <field name="progress_ai" widget="gauge" style="width:180px; height:150px;"/>
+                        </div>
+                        <div class="col-md-4">
+                            <group>
+                                <field name="priority_status" widget="badge" 
+                                       decoration-danger="priority_status == 'danger'" 
+                                       decoration-warning="priority_status == 'warning'" 
+                                       decoration-success="priority_status == 'normal'"/>
+                                <field name="days_left" string="Ngày còn lại"/>
+                                <field name="priority" widget="priority"/>
+                            </group>
+                        </div>
+                        <div class="col-md-4">
+                            <group>
+                                <field name="kanban_state" widget="state_selection" string="Trạng thái"/>
+                                <div attrs="{'invisible': [('days_left', '&gt;=', 0)]}" 
+                                     class="alert alert-danger" role="alert" style="padding: 5px 10px;">
+                                    <i class="fa fa-exclamation-triangle"/> <strong>Quá hạn!</strong>
+                                </div>
+                            </group>
+                        </div>
+                    </div>
+
+                    <div style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-top: 20px;">
+                        <h3 style="color: #714B67; border-bottom: 2px solid #714B67; padding-bottom: 5px;">
+                            <i class="fa fa-magic"/> Phân tích &amp; Hiến kế từ AI
+                        </h3>
+                        <div class="mb-3">
+                            <button name="action_ask_ai_v2" 
+                                    string="🤖 Tổng hợp &amp; Nhắc nhở AI" 
+                                    type="object" class="btn-primary" icon="fa-refresh"/>
+                            <button name="action_generate_checklist_ai" 
+                                    string="📝 AI Tự sinh Checklist" 
+                                    type="object" class="btn-secondary" icon="fa-plus-circle" style="margin-left:10px;"/>
+                        </div>
+                        <field name="ai_status_report" nolabel="1" readonly="1" class="oe_read_only" 
+                               style="background: white; padding: 15px; border: 1px solid #dee2e6; border-radius: 4px;"/>
+                    </div>
+
+                    <h3 class="mt-4" style="color: #714B67;"><i class="fa fa-list-check"/> Chi tiết thực hiện</h3>
+                    <field name="checklist_ids">
+                        <tree editable="bottom" decoration-danger="date_deadline &lt; current_date and not is_done">
+                            <field name="is_done" string="Xong"/>
+                            <field name="name" string="Công việc cụ thể"/>
+                            <field name="employee_id" string="Người phụ trách" widget="many2one_avatar_user"/>
+                            <field name="date_deadline" string="Hạn chót"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="edit_project_inherit_nhom9" model="ir.ui.view">
+        <field name="name">project.project.form.inherit.nhom9</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="loai_du_an"/>
+                <field name="trang_thai_du_an"/>
+            </xpath>
+            <xpath expr="//page[@name='settings']" position="after">
+                <page string="Quản lý Ngân sách" name="budget_mgmt">
+                    <group>
+                        <field name="ngan_sach_du_kien"/>
+                        <field name="ngan_sach_thuc_te"/>
+                        <field name="phan_tram_ngan_sach" widget="progressbar"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+
+
+
+
+   
